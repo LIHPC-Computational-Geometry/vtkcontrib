@@ -22,6 +22,7 @@
 #include "VtkContrib/vtkLandmarkActor.h"
 #endif	// VTK_9
 
+#include <iostream>
 
 using namespace std;
 
@@ -84,7 +85,7 @@ vtkLandmarkActor*	landmarkActor	= vtkLandmarkActor::New ( );	// WHY ??? Empêche
 		actor->GetProperty ( )->SetPointSize (8);
 		actor->GetProperty ( )->SetColor (0.5, 0.5, 0.5);
 
-		renderer->AddActor (actor);
+		renderer->AddViewProp (actor);
 	}	// for (int i = 1;i <= number; i++)
 
 	renderWindowInteractor->Initialize ( );

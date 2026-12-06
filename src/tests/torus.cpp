@@ -62,7 +62,7 @@ int main ( int argc, char *argv[] )
 	mapper->ScalarVisibilityOff ( );
 	vtkSmartPointer<vtkActor>			actor	=vtkSmartPointer<vtkActor>::New ( );
 	actor->SetMapper (mapper);
-	renderer->AddActor (actor);
+	renderer->AddViewProp (actor);
 	
 	// A landmark in order to show torus position and size :
 	vtkLandmarkActor*	landmarkActor	= vtkLandmarkActor::New ( );
@@ -93,7 +93,7 @@ int main ( int argc, char *argv[] )
 	landmarkActor->SetDrawZGridlines (1);
 	landmarkActor->SetCornerOffset (0.);
 	landmarkActor->PickableOff ( );
-	renderer->AddActor (landmarkActor);
+	renderer->AddViewProp (landmarkActor);
 
 	interactor->Initialize ( );
 	window->Render ( );

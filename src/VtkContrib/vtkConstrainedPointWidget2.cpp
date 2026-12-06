@@ -253,7 +253,7 @@ void vtkConstrainedPointHandleRepresentation2::DisplayConstraintAxis (bool onOff
 		_constraintAxisActor->SetMapper (mapper);
 		if (0 != this->Renderer)
 		{
-			this->Renderer->AddActor (_constraintAxisActor);
+			this->Renderer->AddViewProp (_constraintAxisActor);
 			if (0 != this->Renderer->GetRenderWindow ( ))
 				this->Renderer->GetRenderWindow ( )->Render ( );
 		}
@@ -265,7 +265,7 @@ void vtkConstrainedPointHandleRepresentation2::DisplayConstraintAxis (bool onOff
 		if (0 != _constraintAxisActor)
 		{
 			if (0 != this->Renderer)
-				this->Renderer->RemoveActor (_constraintAxisActor);
+				this->Renderer->RemoveViewProp (_constraintAxisActor);
 			_constraintAxisActor->Delete ( );
 		}	// if (0 != _constraintAxisActor)
 		_constraintAxisActor	= 0;

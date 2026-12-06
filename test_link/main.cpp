@@ -74,19 +74,19 @@ cout << "Cylinder center at (" << center [0] << ", " << center [1] << ", " << ce
 	actor->RotateZ (90.);	// Le long de X (Z en axisymétrique)
 	actor->GetProperty ( )->SetColor (0., 1/170., 1.);
 	actor->SetMapper (mapper);
-	theaterRenderer->AddActor (actor);
+	theaterRenderer->AddViewProp (actor);
 
 	// Les trièdres :
 	vtkTrihedron*	trihedron	= vtkTrihedron::New ( );
 	trihedron->PickableOff ( );
-	trihedronRenderer->AddActor (trihedron);
+	trihedronRenderer->AddViewProp (trihedron);
 	trihedron->SetAbscissaColor (1., 0.67, 0.);	// beige
 	trihedron->SetOrdinateColor (0., 0.82, 0.);	// vert
 	trihedron->SetElevationColor (0., 0., 1.);	// bleu
 	trihedronCommand->SetTrihedron (trihedron);
 	vtk2dAxiDihedron*	dihedron	= vtk2dAxiDihedron::New ( );
 	dihedron->PickableOff ( );
-	dihedronRenderer->AddActor (dihedron);
+	dihedronRenderer->AddViewProp (dihedron);
 //	dihedron->SetAbscissaColor (1., 0.67, 0.);	// beige
 //	dihedron->SetOrdinateColor (0., 0.82, 0.);	// vert
 //	dihedron->SetElevationColor (0., 0., 1.);	// bleu

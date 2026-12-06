@@ -101,12 +101,12 @@ void vtkEllipsoidWidget::SetEnabled (int enabled)
 	{
 		_polygonFilter->Update ( );
 		if (0 != GetCurrentRenderer ( ))
-			GetCurrentRenderer ( )->AddActor (_ellipsoidActor);
+			GetCurrentRenderer ( )->AddViewProp (_ellipsoidActor);
 	}
 	else
 	{
 		if (0 != renderer)
-			renderer->RemoveActor (_ellipsoidActor);
+			renderer->RemoveViewProp (_ellipsoidActor);
 		if ((0 != GetInteractor ( )) && (0 != GetInteractor ( )->GetRenderWindow ( )))
 			GetInteractor ( )->GetRenderWindow ( )->Render ( );
 	}

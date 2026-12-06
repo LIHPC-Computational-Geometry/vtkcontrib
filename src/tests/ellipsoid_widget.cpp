@@ -65,7 +65,7 @@ int main ( int argc, char *argv[] )
   landmarkActor->SetDrawZGridlines (1);
   landmarkActor->SetCornerOffset (0.);
   landmarkActor->PickableOff ( );
-  ren1->AddActor (landmarkActor);
+  ren1->AddViewProp (landmarkActor);
 
   iren->Initialize();
   renWin->Render();
