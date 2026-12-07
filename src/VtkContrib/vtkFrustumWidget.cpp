@@ -330,13 +330,13 @@ void vtkFrustumWidget::SetEnabled (int enabled)
 			const double	radius	= sqrt ((bounds [1] - bounds [0])*(bounds [1] - bounds [0]) + (bounds [3] - bounds [2])*(bounds [3] - bounds [2]) + (bounds [5] - bounds [4])*(bounds [5] - bounds [4])) / 200.;
 			_contourFilter->SetRadius (radius);	// 5.12.0
 			_contourFilter->Update ( );
-			GetCurrentRenderer ( )->AddActor (_frustumActor);
-			GetCurrentRenderer ( )->AddActor (_contourActor);
+			GetCurrentRenderer ( )->AddViewProp (_frustumActor);
+			GetCurrentRenderer ( )->AddViewProp (_contourActor);
 		}
 		else
 		{
-			GetCurrentRenderer ( )->RemoveActor (_frustumActor);
-			GetCurrentRenderer ( )->RemoveActor (_contourActor);
+			GetCurrentRenderer ( )->RemoveViewProp (_frustumActor);
+			GetCurrentRenderer ( )->RemoveViewProp (_contourActor);
 		}
 	}	// if (0 != GetCurrentRenderer ( ))
 	

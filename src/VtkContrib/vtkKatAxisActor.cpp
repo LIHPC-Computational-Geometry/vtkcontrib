@@ -163,11 +163,17 @@ vtkKatAxisActor::vtkKatAxisActor()
   this->majorTickPts = vtkPoints::New();
   this->gridlinePts  = vtkPoints::New();
 this->minorTickPts->Initialize ( );	// CP
-this->minorTickPts->Allocate (VTK_MAX_TICKS / 2, VTK_MAX_TICKS / 2);	// CP
 this->majorTickPts->Initialize ( );	// CP
-this->majorTickPts->Allocate (VTK_MAX_TICKS / 2, VTK_MAX_TICKS / 2);	// CP
 this->gridlinePts->Initialize ( );	// CP
+#if VTK_MAJOR_VERSION < 9
+this->minorTickPts->Allocate (VTK_MAX_TICKS / 2, VTK_MAX_TICKS / 2);	// CP
+this->majorTickPts->Allocate (VTK_MAX_TICKS / 2, VTK_MAX_TICKS / 2);	// CP
 this->gridlinePts->Allocate (VTK_MAX_TICKS, VTK_MAX_TICKS);	// CP
+#else
+this->minorTickPts->Reserve (VTK_MAX_TICKS / 2);	// CP
+this->majorTickPts->Reserve (VTK_MAX_TICKS / 2);	// CP
+this->gridlinePts->Reserve (VTK_MAX_TICKS);	// CP
+#endif	// VTK_MAJOR_VERSION < 9
 
   this->AxisHasZeroLength = false;
   this->ForceLabelReset = false;

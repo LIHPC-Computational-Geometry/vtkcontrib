@@ -41,7 +41,7 @@ int main ( int argc, char *argv[] )
 	vtkActor*	cubeActor	= vtkActor::New ( );
 	cubeActor->SetMapper (cubeMapper);
 	cubeActor->GetProperty ( )->SetColor (0, 0, 1);
-//	ren1->AddActor (cubeActor);
+//	ren1->AddViewProp (cubeActor);
 
 	vtkSmartPointer<vtkFrustumWidget>	frustumWidget	= vtkSmartPointer<vtkFrustumWidget>::New ( );
 	frustumWidget->SetPlaceFactor (1.);
@@ -105,7 +105,7 @@ int main ( int argc, char *argv[] )
   landmarkActor->SetDrawZGridlines (1);
   landmarkActor->SetCornerOffset (0.);
   landmarkActor->PickableOff ( );
-  ren1->AddActor (landmarkActor);
+  ren1->AddViewProp (landmarkActor);
 
   iren->Initialize();
   renWin->Render();

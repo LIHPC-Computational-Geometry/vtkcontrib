@@ -9,6 +9,9 @@
 
 
 #include <assert.h>
+#include <iostream>
+
+using namespace std;
 
 
 double	vtkECMAxesActor::xColor [3]	= {1., 0., 0.};

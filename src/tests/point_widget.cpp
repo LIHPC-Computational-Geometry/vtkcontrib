@@ -143,10 +143,15 @@ int main ( int argc, char *argv[] )
 		cellsPtr [pos]		= i + 1;
 	}	// for (size_t i = 0; i < pointsNum - 1; i++)
 	idsArray->Squeeze ( );
+#if VTK_MAJOR_VERSION < 9
 	cellArray->SetCells (pointsNum - 1, idsArray);
+#else
+	// Portage qu plus simple, mais le plus efficace eut été de passer par cellArray->SetData (offsets, connectivity);
+	cellArray->ImportLegacyFormat (idsArray);
+#endif	// VTK_MAJOR_VERSION < 9
 	cellArray->Squeeze ( );
 	grid->SetCells (VTK_LINE, cellArray);
-	ren1->AddActor (actor);
+	ren1->AddViewProp (actor);
 
 //	vtkPolyDataPointPlacer*	pointPlacer	= vtkPolyDataPointPlacer::New ( );
 	handleWidget->GetConstrainedPointRepresentation(
@@ -182,7 +187,7 @@ int main ( int argc, char *argv[] )
   landmarkActor->SetDrawZGridlines (1);
   landmarkActor->SetCornerOffset (0.);
   landmarkActor->PickableOff ( );
-  ren1->AddActor (landmarkActor);
+  ren1->AddViewProp (landmarkActor);
 
   iren->Initialize();
   renWin->Render();

@@ -61,7 +61,7 @@ int main ( int argc, char *argv[] )
 	actor->RotateZ (90.);	// Le long de X (Z en axisymétrique)
 	actor->GetProperty ( )->SetColor (0., 1/170., 1.);
 	actor->SetMapper (mapper);
-	theaterRenderer->AddActor (actor);
+	theaterRenderer->AddViewProp (actor);
 
 	// Les trièdres :
 	vtkViewCubeActor*	viewCube	= vtkViewCubeActor::New ( );
@@ -71,7 +71,7 @@ int main ( int argc, char *argv[] )
 	transform->Translate (-0.5, -0.5, -0.5);
 	viewCube->SetTransform (transform);
 	transform->Delete ( );	transform	= 0;
-	viewCubeRenderer->AddActor (viewCube);
+	viewCubeRenderer->AddViewProp (viewCube);
 	viewCube->SetRenderers (viewCubeRenderer, theaterRenderer);
 
 	// Affichage et main loop :

@@ -329,7 +329,12 @@ vtkViewCubeActor::vtkViewCubeActor ( )
 	cellsPtr [pos++]	= 3;	cellsPtr [pos++]	= 17;	cellsPtr [pos++]	= 4; cellsPtr [pos++]	= 7;							// Ar-B-D
 	ViewUpVectors->InsertNextTuple3 (0., 1., 0.);
 	ColorsVectors->InsertNextTuple3 (gray, gray, gray);
+#if VTK_MAJOR_VERSION < 9
 	cellArray->SetCells (6 + 12 + 8, idsArray);
+#else
+	// Portage qu plus simple, mais le plus efficace eut été de passer par cellArray->SetData (offsets, connectivity);
+	cellArray->ImportLegacyFormat (idsArray);
+#endif	// VTK_MAJOR_VERSION < 9
 	CubePolyData->SetPolys (cellArray);
 	ColorsVectors->InsertNextTuple3 (gray, gray, gray);
 	idsArray->Delete ( );   idsArray        = 0;
